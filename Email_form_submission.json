@@ -1,0 +1,542 @@
+{
+  "name": "Email_form_submission",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Lead generation form",
+        "formDescription": "To keep the track of leads generated",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "First Name"
+            },
+            {
+              "fieldLabel": "Last Name"
+            },
+            {
+              "fieldLabel": "Coder",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Yes"
+                  },
+                  {
+                    "option": "No"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Email id",
+              "fieldType": "email"
+            },
+            {
+              "fieldLabel": "Profession",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Student"
+                  },
+                  {
+                    "option": "Employee"
+                  },
+                  {
+                    "option": "Client"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "c2619c8d-8862-4028-a576-f27ac07ba907",
+      "name": "On form submission",
+      "webhookId": "f5ef3875-c860-41cc-94e2-75ece81f1b2f"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "55d8e447-6b6d-4ede-b0a7-c2539b3853b0",
+              "leftValue": "={{ $json.Profession }}",
+              "rightValue": "Client",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "e003d16e-6a09-4c5d-8568-586735f3d282",
+              "leftValue": "={{ $json.Profession }}",
+              "rightValue": "Student",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "43c10169-b792-4d79-be0f-ca8476ae49b5",
+              "leftValue": "={{ $json.Profession }}",
+              "rightValue": "Employee",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        416,
+        0
+      ],
+      "id": "07a5bb4b-0570-4b3c-aec2-0ba1638f694a",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1D2IVMgPoyWSqWEPTSQcRBgvO8bIHgImVCLbSt6n9FP4",
+          "mode": "list",
+          "cachedResultName": "Lead_form",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1D2IVMgPoyWSqWEPTSQcRBgvO8bIHgImVCLbSt6n9FP4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1D2IVMgPoyWSqWEPTSQcRBgvO8bIHgImVCLbSt6n9FP4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "First Name",
+              "displayName": "First Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last Name",
+              "displayName": "Last Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Coder",
+              "displayName": "Coder",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email id",
+              "displayName": "Email id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Profession",
+              "displayName": "Profession",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "First name",
+              "displayName": "First name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email ID",
+              "displayName": "Email ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "submittedAt",
+              "displayName": "submittedAt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "formMode",
+              "displayName": "formMode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "c29aead2-2a85-4803-bed5-bafc25e1756d",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "AiR95Vyj7vTHmAVH",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.Profession }}",
+                    "rightValue": "Client",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "fe29ef27-43e9-4bbf-aa41-2fb49987c533"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "6306e05a-fd4c-4f84-8615-0346eb5a8d49",
+                    "leftValue": "={{ $json.Profession }}",
+                    "rightValue": "Student",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "bcfbec21-5145-4029-b478-5d435053c363",
+                    "leftValue": "={{ $json.Profession }}",
+                    "rightValue": "Employee",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        624,
+        0
+      ],
+      "id": "b72bfca8-4723-4250-a968-3f046d6d386e",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json['Email id'] }}",
+        "subject": "Welcome mail for Employees!..",
+        "emailType": "text",
+        "message": "=HI {{ $json['First name'] }} Welcome to the Organization. Below are the roles and responsibilities.\n\nThank you\nkoushik",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        848,
+        208
+      ],
+      "id": "139f56cc-770c-4d0d-905f-931adb8e4c96",
+      "name": "Send a message2",
+      "webhookId": "e8b45264-7faa-4f41-bcc9-1e95b4376055",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "gOXaKDtiv3yEWPfl",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json['Email id'] }}",
+        "subject": "Welcome mail for clients!..",
+        "emailType": "text",
+        "message": "=HI {{ $json['First Name'] }},\nWelcome to TeXutra. Below are the service details.\n\nThank you ",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        816,
+        -144
+      ],
+      "id": "ab21fc19-5b89-41ca-84e7-653d1ab3d2b4",
+      "name": "client_mail",
+      "webhookId": "e8b45264-7faa-4f41-bcc9-1e95b4376055",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "gOXaKDtiv3yEWPfl",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json['Email id'] }}",
+        "subject": "Welcome mail for students!..",
+        "emailType": "text",
+        "message": "HI Student, Welcome to the course. Below are the course details. Thank you",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        832,
+        16
+      ],
+      "id": "a6d4ee10-b3a1-4939-832e-4da4d13d1bb4",
+      "name": "Student_mail",
+      "webhookId": "e8b45264-7faa-4f41-bcc9-1e95b4376055",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "gOXaKDtiv3yEWPfl",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "koushikdb17@gmail.com",
+        "subject": "Leads Update",
+        "emailType": "text",
+        "message": "Hii Manager, we have got new leads, Thanks",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1184,
+        16
+      ],
+      "id": "7bc36e06-5d6c-4e01-be8b-b03d6cc0e4fd",
+      "name": "Send a message",
+      "webhookId": "953cf2fc-e6a6-453e-a4d4-96e980c5aaed",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "gOXaKDtiv3yEWPfl",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "client_mail",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Student_mail",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Student_mail": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "client_mail": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message2": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "9744bc79-00c7-4180-996d-7eebd46cd3ee",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f312776518e3da86537a0e077ddc9ca643e30fbd4a88003b22a90dcaaab8d7a4"
+  },
+  "id": "bAUmsmS73lmjUZ3x",
+  "tags": []
+}
